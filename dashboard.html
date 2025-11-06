@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>white shark</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .container{ width:760px; margin:40px auto; color:#fff;}
+    .profile{ display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;}
+    .card{ background:rgba(0,0,0,0.4); padding:16px; border-radius:8px; flex:1; min-width:200px;}
+    .card h3{ color:#00ffe0; margin-bottom:12px;}
+    .actions{ margin-top:12px; display:flex; gap:8px; }
+    #logoutBtn{ padding:10px 20px; border:none; border-radius:10px; cursor:pointer; background:#00ffe0; color:#000; font-weight:bold;}
+    #logoutBtn:hover{ background:#0088ff; color:#fff;}
+  </style>
+</head>
+<body dir="rtl">
+  <main class="container">
+    <h1>معلومات العميل</h1>
+    <div id="profileArea"></div>
+    <div style="margin-top:14px;">
+      <button id="logoutBtn">تسجيل خروج</button>
+    </div>
+  </main>
+
+  <script src="employees.js"></script>
+  <script>
+    const user = sessionStorage.getItem("loggedUser");
+    const profileArea = document.getElementById("profileArea");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (!user || !employees[user]) {
+      alert("يجب تسجيل الدخول أولاً.");
+      window.location.href = "index.html";
+    } else {
+      const data = employees[user];
+      profileArea.innerHTML = `
+        <div class="profile">
+          <div class="card">
+            <h3>البيانات الأساسية</h3>
+            <p><strong>الاسم:</strong> ${user}</p>
+            <p><strong>العمر:</strong> ${data.age}</p>
+            <p><strong>الوظيفة:</strong> ${data.job}</p>
+            <p><strong>المكان:</strong> ${data.office}</p>
+          </div>
+
+          <div class="card">
+            <h3>تفاصيل مالية</h3>
+            <p><strong>الراتب:</strong> ${data.salary} جنيه</p>
+            <p><strong>الحساب:</strong>نشط</p>
+            <p><strong>عدد سعات العمل:</strong>${data.time}</p>
+
+          </div>
+        </div>
+      `;
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      sessionStorage.removeItem("loggedUser");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
